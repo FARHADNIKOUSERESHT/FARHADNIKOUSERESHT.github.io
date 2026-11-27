@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دکتر فرهاد نیکوسرشت | Exercise Physiology</title>
+  <link rel="stylesheet" href="https://v2.fontapi.ir/css/vazirmatn:300,400,500,600,700,800,900">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --navy: #0b1c33;
+      --navy-mid: #122844;
+      --navy-light: #1a3555;
+      --gold: #c5a46e;
+      --gold-bright: #d4b87a;
+      --gold-dim: rgba(197, 164, 110, 0.15);
+      --cream: #f4f0e6;
+      --text: #e8e4d9;
+      --muted: #9aa8bc;
+      --border: rgba(197, 164, 110, 0.18);
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.85;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .bg-academic {
+      position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #0b1c33;
+    }
+    .bg-academic::before {
+      content: '';
+      position: absolute; inset: -12%;
+      background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover; background-position: center 40%;
+      animation: kenBurns 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes kenBurns {
+      0%   { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.12) translate(-2%, -1%); }
+    }
+    .bg-academic::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(11,28,51,0.82) 0%, rgba(12,30,52,0.85) 45%, rgba(11,28,51,0.92) 100%),
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(197,164,110,0.07), transparent 55%);
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* نوار تبلیغات بی‌نهایت */
+    .class-ticker {
+      position: fixed; top: 0; right: 0; left: 0; z-index: 1100;
+      height: 38px; overflow: hidden;
+      background: linear-gradient(90deg, #081528, #0f2a4a, #081528);
+      border-bottom: 1px solid rgba(197, 164, 110, 0.35);
+      display: flex; align-items: center; direction: ltr;
+    }
+    .class-ticker-track {
+      display: flex; width: max-content; white-space: nowrap;
+      animation: tickerMove 120s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0 28px; font-size: 0.84rem; color: #e8e4d9; flex-shrink: 0;
+    }
+    .ticker-item i, .ticker-item strong { color: var(--gold); }
+    .ticker-sep { color: rgba(197,164,110,0.45); padding: 0 6px; flex-shrink: 0; }
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    
+    
+    
+    /* ===== Homepage — Professional Academic (no photo) ===== */
+    .hero {
+      min-height: calc(100vh - 38px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 0 72px;
+      position: relative;
+    }
+    .faculty-wrap {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    .faculty-profile {
+      position: relative;
+      background: linear-gradient(165deg, rgba(18,40,68,0.88) 0%, rgba(11,28,51,0.92) 100%);
+      border: 1px solid rgba(197,164,110,0.28);
+      border-radius: 6px;
+      box-shadow:
+        0 28px 70px rgba(0,0,0,0.42),
+        0 0 0 1px rgba(255,255,255,0.03) inset;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .faculty-topbar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold) 0%, #d4b87a 50%, transparent 100%);
+    }
+    .faculty-inner {
+      padding: 44px 48px 40px;
+      text-align: center;
+    }
+    .faculty-seal {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      background: rgba(197,164,110,0.08);
+    }
+    .faculty-dept {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .faculty-name {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 4.2vw, 2.7rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.2;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+    .faculty-name-en {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1rem;
+      color: rgba(197,164,110,0.9);
+      font-style: italic;
+      margin: 0 0 18px;
+    }
+    .faculty-subtitle {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin: 0 0 8px;
+    }
+    .faculty-tagline {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+      line-height: 1.7;
+    }
+    .faculty-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 28px;
+      opacity: 0.65;
+    }
+    .faculty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn-faculty {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+    }
+    .btn-faculty-primary {
+      background: linear-gradient(135deg, #c5a46e, #d4b87a);
+      color: #0b1c33;
+      box-shadow: 0 8px 22px rgba(197,164,110,0.22);
+    }
+    .btn-faculty-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(197,164,110,0.32);
+    }
+    .btn-faculty-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(197,164,110,0.4);
+    }
+    .btn-faculty-outline:hover {
+      border-color: var(--gold);
+      background: rgba(197,164,110,0.1);
+    }
+    .faculty-footer-note {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-style: italic;
+      letter-spacing: 0.04em;
+    }
+    @media (max-width: 560px) {
+      .faculty-inner { padding: 32px 22px 28px; }
+      .faculty-name { font-size: 1.75rem; }
+    }
+
+    /* هدر */
+    .header {
+      position: fixed; top: 38px; right: 0; left: 0; z-index: 1050;
+      background: rgba(11, 28, 51, 0.95);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 16px; position: relative;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: inherit; cursor: pointer;
+    }
+    .logo-crest {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid var(--gold); background: var(--navy-mid);
+      color: var(--gold); display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; font-family: Georgia, serif;
+    }
+    .logo-text strong { display: block; font-size: 0.92rem; color: var(--cream); }
+    .logo-text span { font-size: 0.68rem; color: var(--gold); }
+
+    .nav { display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-end; }
+    .nav-item {
+      color: var(--muted); padding: 8px 12px; border-radius: 4px;
+      font-size: 0.84rem; font-weight: 500; border: none;
+      background: transparent; cursor: pointer; font-family: inherit;
+      transition: 0.2s;
+    }
+    .nav-item:hover { color: var(--cream); background: rgba(197,164,110,0.1); }
+    .nav-item.active { color: var(--gold); background: var(--gold-dim); font-weight: 600; }
+
+    .menu-toggle {
+      display: none; width: 42px; height: 42px;
+      border: 1px solid var(--border); border-radius: 6px;
+      background: transparent; color: var(--gold);
+      font-size: 1.15rem; cursor: pointer;
+    }
+
+    /* Hero */
+    
+    
+    
+    .eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.15em; color: var(--gold);
+      font-weight: 600; margin-bottom: 16px;
+    }
+    
+    .subtitle { font-size: 1.12rem; color: var(--gold-bright); margin-bottom: 6px; }
+    .tagline { font-size: 0.95rem; color: var(--muted); margin-bottom: 28px; }
+    
+    
+    
+    
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 28px; border-radius: 4px; font-weight: 600; font-size: 0.92rem;
+      text-decoration: none; border: none; cursor: pointer; font-family: inherit;
+      transition: 0.25s;
+    }
+    .btn-primary {
+      background: var(--gold); color: #0b1c33;
+      box-shadow: 0 6px 20px rgba(197,164,110,0.3);
+    }
+    .btn-primary:hover { background: var(--gold-bright); transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent; color: var(--cream); border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-full { width: 100%; }
+
+    /* Sections */
+    .section { display: none; padding: 110px 0 70px; }
+    .section.on { display: block; }
+    .section-header { text-align: center; margin-bottom: 32px; }
+    .section-tag {
+      display: inline-block; padding: 4px 14px; border: 1px solid var(--border);
+      color: var(--gold); font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.08em; margin-bottom: 10px;
+    }
+    .section-title { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; color: var(--cream); }
+
+    .box {
+      background: var(--navy-mid); border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--gold); border-radius: 4px;
+      padding: 32px 28px; box-shadow: var(--shadow);
+    }
+
+    .class-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;
+    }
+    .class-card {
+      background: var(--navy-mid); border: 1px solid var(--border-soft);
+      border-radius: 4px; padding: 20px; cursor: pointer; transition: 0.25s;
+      border-right: 3px solid transparent;
+    }
+    .class-card:hover { border-right-color: var(--gold); background: var(--navy-light); }
+    .class-card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--cream); }
+    .class-info { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+    .class-details { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
+    .class-details a {
+      display: inline-flex; align-items: center; gap: 6px; margin: 4px 4px 0 0;
+      padding: 8px 12px; background: rgba(197,164,110,0.1); border-radius: 3px;
+      font-size: 0.82rem; font-weight: 600; text-decoration: none; color: var(--gold);
+      border: 1px solid var(--border);
+    }
+    .class-details a:hover { background: var(--gold); color: var(--navy); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;
+    }
+    .service-card {
+      background: var(--navy-mid); border: 1px solid var(--border-soft);
+      border-radius: 4px; padding: 26px 20px; text-align: center; transition: 0.25s;
+      border-top: 3px solid transparent;
+    }
+    .service-card:hover { border-top-color: var(--gold); transform: translateY(-3px); }
+    .service-icon {
+      width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; color: var(--gold);
+    }
+    .service-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--cream); }
+    .service-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+    .article-item {
+      background: var(--navy-mid); border: 1px solid var(--border-soft);
+      border-radius: 4px; padding: 20px; margin-bottom: 12px;
+      border-right: 3px solid var(--gold);
+    }
+    .article-item h3 { font-size: 1rem; margin-bottom: 8px; color: var(--cream); line-height: 1.5; }
+    .article-item p { color: var(--muted); font-size: 0.88rem; margin-bottom: 10px; }
+
+    .exp-list { list-style: none; }
+    .exp-list li {
+      position: relative; padding: 12px 0 12px 0; padding-right: 26px;
+      border-bottom: 1px solid var(--border-soft); font-size: 0.96rem;
+    }
+    .exp-list li:last-child { border-bottom: none; }
+    .exp-list li::before {
+      content: ''; position: absolute; right: 0; top: 18px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 0 3px var(--gold-dim);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block; font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 6px; color: var(--muted);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px 14px; border-radius: 3px;
+      border: 1px solid var(--border-soft); background: rgba(0,0,0,0.25);
+      font-family: inherit; font-size: 0.94rem; color: var(--text);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-dim);
+    }
+
+    .social-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .social-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 160px; height: 44px; border: 1px solid var(--border); border-radius: 3px;
+      color: var(--cream); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .footer {
+      text-align: center; padding: 28px 0 40px; color: var(--muted);
+      font-size: 0.84rem; border-top: 1px solid var(--border-soft); margin-top: 20px;
+    }
+
+    /* موبایل */
+    @media (max-width: 900px) {
+      .menu-toggle { display: flex; align-items: center; justify-content: center; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 12px; left: 12px;
+        flex-direction: column;
+        background: #0e2238;
+        border: 1px solid rgba(197,164,110,0.3);
+        border-radius: 8px;
+        padding: 10px;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+        z-index: 2000;
+      }
+      .nav.open { display: flex; }
+      .nav .nav-item {
+        width: 100%; text-align: right; padding: 14px 16px;
+        font-size: 0.95rem;
+      }
+    }
+    @media (max-width: 480px) {
+      
+      
+    }
+  
+    .service-card-formulas { cursor: pointer; }
+    .service-card-formulas:hover { border-color: rgba(197,164,110,0.45); }
+    .formula-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;
+      justify-content: center;
+    }
+    .formula-nav button {
+      font-family: inherit; font-size: 0.82rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(197,164,110,0.3);
+      background: rgba(18,40,68,0.7); color: var(--text);
+      transition: 0.15s ease;
+    }
+    .formula-nav button:hover, .formula-nav button.active {
+      background: rgba(197,164,110,0.18);
+      border-color: var(--gold); color: var(--gold);
+    }
+    .formula-card { display: none; }
+    .formula-card.active { display: block; }
+    .formula-back { margin-bottom: 18px; }
+
+  </style>
+</head>
+<body>
+  <div class="bg-academic"></div>
+
+  <!-- نوار تبلیغات -->
+  <div class="class-ticker">
+    <div class="class-ticker-track" id="tickerTrack">
+      <!-- با JS پر می‌شود تا حلقه بی‌نهایت باشد -->
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a class="logo" href="javascript:void(0)" onclick="go('home')">
+        <div class="logo-crest">FN</div>
+        <div class="logo-text">
+          <strong>دکتر فرهاد نیکوسرشت</strong>
+          <span>Ph.D · Exercise Physiology</span>
+        </div>
+      </a>
+      <button type="button" class="menu-toggle" id="menuBtn" aria-label="منو">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav" id="nav">
+        <button type="button" class="nav-item active" data-go="home">خانه</button>
+        <button type="button" class="nav-item" data-go="about">بیوگرافی</button>
+        <button type="button" class="nav-item" data-go="classes">کلاس‌ها</button>
+        <button type="button" class="nav-item" data-go="internship">کارورزی</button>
+        <button type="button" class="nav-item" data-go="publications">مقالات</button>
+        <button type="button" class="nav-item" data-go="services">خدمات</button>
+        <button type="button" class="nav-item" data-go="experience">سوابق</button>
+        <button type="button" class="nav-item" data-go="contact">ارتباط</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME -->
+        <section class="section on" id="home">
+    <div class="hero">
+      <div class="faculty-wrap">
+        <article class="faculty-profile">
+          <div class="faculty-topbar"></div>
+          <div class="faculty-inner">
+            <div class="faculty-seal"><i class="fas fa-university"></i></div>
+            <p class="faculty-dept">Academic Profile</p>
+            <h1 class="faculty-name">فرهاد نیکوسرشت</h1>
+            <p class="faculty-name-en">Dr. Farhad Nikouseresht</p>
+            <p class="faculty-subtitle">دکتری تخصصی (Ph.D) فیزیولوژی ورزشی</p>
+            <p class="faculty-tagline">استاد دانشگاه · پژوهشگر · متخصص عملکرد ورزشی</p>
+            <div class="faculty-divider"></div>
+            <div class="faculty-actions">
+              <button type="button" class="btn-faculty btn-faculty-primary" onclick="go('services')">مشاهده خدمات</button>
+              <button type="button" class="btn-faculty btn-faculty-outline" onclick="go('contact')">ارتباط با من</button>
+            </div>
+            <p class="faculty-footer-note">Faculty profile · Exercise Physiology</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ABOUT</span>
+        <h2 class="section-title">بیوگرافی</h2>
+      </div>
+      <div class="box">
+        <h3 style="color:var(--gold);margin-bottom:12px;font-size:1.25rem;">دکتر فرهاد نیکوسرشت</h3>
+        <p style="margin-bottom:12px;">دکتری تخصصی Ph.D فیزیولوژی ورزشی. استاد دانشگاه. فیزیولوژیست. پژوهشگر فیزیولوژی ورزشی.</p>
+        <p style="margin-bottom:12px;">متخصص برنامه‌نویسی تمرین ورزشی و تغذیه ورزشی برای افراد سالم و افراد دارای اختلالات و بیماری‌های خاص. متخصص درمان بیماری کبد چرب غیرالکلی گرید ۱ تا ۳.</p>
+        <p style="color:var(--muted);">معلم ورزش.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSES -->
+  <section class="section" id="classes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">COURSES</span>
+        <h2 class="section-title">کلاس‌های تخصصی</h2>
+        <p style="color:var(--muted);margin-top:8px;font-size:0.92rem;">برنامه کلاسی ترم جاری — روی هر کلاس کلیک کنید</p>
+      </div>
+      <div class="class-grid">
+        <div class="class-card" onclick="toggleDetails(this)">
+          <h3>فیزیولوژی انسان</h3>
+          <div class="class-info">دانشگاه تهران شمال</div>
+          <div class="class-details">
+            <a href="javascript:void(0)" onclick="event.stopPropagation();alert('جزوه به زودی اضافه می‌شود');">جزوه درس</a>
+          </div>
+        </div>
+        <div class="class-card" onclick="toggleDetails(this)">
+          <h3>فیزیولوژی ورزش</h3>
+          <div class="class-info">
+            دانشگاه تهران شمال — پنجشنبه ۰۹:۱۶ تا ۱۱:۰۰ کلاس ۴۱۳<br>
+            دانشگاه پرند — یکشنبه ۱۵:۱۵ تا ۱۷:۰۰ کلاس طبقه دوم سوله
+          </div>
+          <div class="class-details">
+            <a href="https://t.me/+kC8UmAjNOkk2ODJk" target="_blank" rel="noopener" onclick="event.stopPropagation()">تلگرام تهران شمال</a>
+            <a href="https://t.me/+hBhjpkymIdM2NDc0" target="_blank" rel="noopener" onclick="event.stopPropagation()">تلگرام پرند</a>
+            <a href="https://farhadnikouseresht.github.io/FILE_705ef80a-fee0-4bd5-ab83-86c494260040.docx" download onclick="event.stopPropagation()">جزوه ۱</a>
+            <a href="https://farhadnikouseresht.github.io/FILE_dbd59792-7ec1-44f1-9a6e-1df93356ac24.docx" download onclick="event.stopPropagation()">جزوه ۲</a>
+          </div>
+        </div>
+        <div class="class-card" onclick="toggleDetails(this)">
+          <h3>رشد و یادگیری حرکتی</h3>
+          <div class="class-info">دانشگاه پرند — یکشنبه ۱۳:۳۰ تا ۱۵:۰۰ کلاس طبقه دوم سوله</div>
+          <div class="class-details">
+            <a href="https://t.me/+PfZ02NoVhisxNGZk" target="_blank" rel="noopener" onclick="event.stopPropagation()">تلگرام پرند</a>
+            <a href="https://farhadnikouseresht.github.io/PDF%20Reader_1792759150103.pdf" target="_blank" onclick="event.stopPropagation()">جزوه درس</a>
+          </div>
+        </div>
+        <div class="class-card" onclick="toggleDetails(this)">
+          <h3>ورزش‌های جسمی ذهنی</h3>
+          <div class="class-info">دانشگاه تهران شمال — پنجشنبه ۱۳:۳۰ تا ۱۶:۳۰ کلاس سوله چندمنظوره</div>
+          <div class="class-details">
+            <a href="javascript:void(0)" onclick="event.stopPropagation();alert('جزوه به زودی اضافه می‌شود');">جزوه درس</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNSHIP -->
+  <section class="section" id="internship">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">INTERNSHIP</span>
+        <h2 class="section-title">کارورزی و کارآموزی</h2>
+      </div>
+      <div class="box" style="text-align:center;max-width:620px;margin:0 auto;">
+        <p style="margin-bottom:12px;">دانشجویان می‌توانند با دریافت فرم روش کار کارورزی و کارآموزی با دکتر فرهاد نیکوسرشت، کارورزی و کارآموزی خود را انتخاب کنند.</p>
+        <p style="color:var(--muted);margin-bottom:22px;font-size:0.92rem;">این برنامه برای دانشجویان رشته‌های فیزیولوژی ورزشی، علوم ورزشی، تربیت بدنی، مربیگری و رشته‌های مرتبط طراحی شده است.</p>
+        <button type="button" class="btn btn-primary" onclick="toggleForm()">ثبت درخواست کارورزی و کارآموزی</button>
+        <div id="internForm" style="display:none;margin-top:24px;text-align:right;">
+          <form action="https://formspree.io/f/xaqgnrrr" method="POST">
+            <div class="form-group"><label>نام و نام خانوادگی</label><input type="text" name="name" required></div>
+            <div class="form-group"><label>شماره دانشجویی</label><input type="text" name="student_id" required></div>
+            <div class="form-group"><label>ایمیل</label><input type="email" name="email" required></div>
+            <div class="form-group"><label>دانشگاه و رشته</label><input type="text" name="university" required></div>
+            <div class="form-group"><label>توضیحات</label><textarea name="message" rows="4" required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-full">ارسال درخواست</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  
+    <section class="section" id="formulas">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FORMULAS</span>
+        <h2 class="section-title">فرمول‌های فیزیولوژی ورزشی</h2>
+        <p style="color:var(--muted);margin-top:8px;font-size:0.92rem;">یک فرمول را انتخاب کنید، مشخصات را وارد کنید و نتیجه را ببینید</p>
+      </div>
+      <div class="formula-back">
+        <button type="button" class="btn btn-ghost" onclick="go('services')"><i class="fas fa-arrow-right"></i> بازگشت به خدمات</button>
+      </div>
+      <div class="formula-nav" id="formulaNav">
+        <button type="button" class="active" data-formula="vo2" onclick="showFormula('vo2')">VO₂max</button>
+        <button type="button" data-formula="karvonen" onclick="showFormula('karvonen')">ضربان هدف</button>
+        <button type="button" data-formula="hrmax" onclick="showFormula('hrmax')">HR بیشینه</button>
+        <button type="button" data-formula="bmi" onclick="showFormula('bmi')">BMI</button>
+        <button type="button" data-formula="bmr" onclick="showFormula('bmr')">BMR / TDEE</button>
+        <button type="button" data-formula="orm" onclick="showFormula('orm')">۱RM</button>
+        <button type="button" data-formula="ibw" onclick="showFormula('ibw')">وزن ایده‌آل</button>
+        <button type="button" data-formula="whr" onclick="showFormula('whr')">WHR</button>
+        <button type="button" data-formula="cooper" onclick="showFormula('cooper')">کوپر (VO₂)</button>
+        <button type="button" data-formula="met" onclick="showFormula('met')">MET / کالری</button>
+      </div>
+
+      <div class="formula-card active" id="formula-vo2">
+        <div class="formula-card-head"><div class="formula-icon"><i class="fas fa-lungs"></i></div><div><h3>حداکثر اکسیژن مصرفی</h3><div class="formula-en">VO<sub>2</sub>max · Uth et al.</div></div></div>
+        <div class="formula-card-body">
+          <div class="formula-eq">VO<sub>2</sub>max = 15.3 × (HR<sub>max</sub> ÷ HR<sub>rest</sub>)</div>
+          <p class="formula-desc">برآورد غیرتهاجمی از نسبت ضربان بیشینه به استراحت. اگر HR<sub>max</sub> خالی باشد از ۲۲۰ − سن استفاده می‌شود.</p>
+          <div class="calc-box"><h4>محاسبه‌گر</h4>
+            <div class="calc-grid">
+              <div class="form-group"><label>سن</label><input type="number" id="vo2Age" min="10" max="90" placeholder="۳۵"></div>
+              <div class="form-group"><label>جنسیت</label><select id="vo2Sex"><option value="male">مرد</option><option value="female">زن</option></select></div>
+              <div class="form-group"><label>ضربان استراحت</label><input type="number" id="vo2HrRest" min="30" max="120" placeholder="۶۲"></div>
+              <div class="form-group"><label>ضربان بیشینه (اختیاری)</label><input type="number" id="vo2HrMax" min="100" max="220" placeholder="خالی = از سن"></div>
+              <div class="form-group"><label>وزن kg (اختیاری)</label><input type="number" id="vo2Weight" min="30" max="200" step="0.1"></div>
+            </div>
+            <div class="calc-actions"><button type="button" class="btn btn-primary" onclick="calcVO2Max()">محاسبه</button><button type="button" class="btn btn-ghost" onclick="resetVO2Max()">پاک کردن</button></div>
+            <div class="calc-result" id="vo2Result"><div class="result-main" id="vo2Value">—</div><div class="result-class" id="vo2Class"></div><div class="result-note" id="vo2Note"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card" id="formula-karvonen">
+        <div class="formula-card-head"><div class="formula-icon"><i class="fas fa-heartbeat"></i></div><div><h3>ضربان هدف تمرین (Karvonen)</h3><div class="formula-en">THR = HR<sub>rest</sub> + % × (HR<sub>max</sub> − HR<sub>rest</sub>)</div></div></div>
+        <div class="formula-card-body">
+          <div class="formula-eq">THR = HR<sub>rest</sub> + Intensity% × HRR</div>
+          <p class="formula-desc">تعیین محدوده ضربان تمرینی بر اساس ذخیره ضربان قلب.</p>
+          <div class="calc-box"><h4>محاسبه‌گر</h4>
+            <div class="calc-grid">
+              <div class="form-group"><label>سن</label><input type="number" id="kvAge" min="10" max="90"></div>
+              <div class="form-group"><label>ضربان استراحت</label><input type="number" id="kvRest" min="30" max="120"></div>
+              <div class="form-group"><label>شدت پایین %</label><input type="number" id="kvLow" min="40" max="95" value="60"></div>
+              <div class="form-group"><label>شدت بالا %</label><input type="number" id="kvHigh" min="40" max="95" value="80"></div>
+              <div class="form-group"><label>HR بیشینه (اختیاری)</label><input type="number" id="kvMax" min="100" max="220" placeholder="خالی = ۲۲۰−سن"></div>
+            </div>
+            <div class="calc-actions"><button type="button" class="btn btn-primary" onclick="calcKarvonen()">محاسبه</button></div>
+            <div class="calc-result" id="kvResult"><div class="result-main" id="kvValue">—</div><div class="result-note" id="kvNote"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card" id="formula-hrmax">
+        <div class="formula-card-head"><div class="formula-icon"><i class="fas fa-chart-line"></i></div><div><h3>ضربان قلب بیشینه</h3><div class="formula-en">Fox · Tanaka · Gellish</div></div></div>
+        <div class="formula-card-body">
+          <div class="formula-eq">220 − age &nbsp;|&nbsp; 208 − 0.7×age &nbsp;|&nbsp; 207 − 0.7×age</div>
+          <p class="formula-desc">برآوردهای رایج؛ Tanaka معمولاً برای بزرگسالان مناسب‌تر است.</p>
+          <div class="calc-box"><h4>محاسبه‌گر</h4>
+            <div class="calc-grid"><div class="form-group"><label>سن</label><input type="number" id="hrmAge" min="10" max="90"></div></div>
+            <div class="calc-actions"><button type="button" class="btn btn-primary" onclick="calcHRmax()">محاسبه</button></div>
+            <div class="calc-result" id="hrmResult"><div class="result-main" id="hrmValue">—</div><div class="result-note" id="hrmNote"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card" id="formula-bmi">
+        <div class="formula-card-head"><div class="formula-icon"><i class="fas fa-weight"></i></div><div><h3>شاخص توده بدنی (BMI)</h3><div class="formula-en">kg / m²</div></div></div>
+        <div class="formula-card-body">
+          <div class="formula-eq">BMI = وزن(kg) ÷ قد²(m)</div>
+          <p class="formula-desc">طبقه‌بندی WHO؛ در ورزشکاران عضلانی ممکن است دقیق نباشد.</p>
+          <div class="calc-box"><h4>محاسبه‌گر</h4>
+            <div class="calc-grid">
+              <div class="form-group"><label>وزن (kg)</label><input type="number" id="bmiW" min="30" max="250" step="0.1"></div>
+              <div class="form-group"><label>قد (cm)</label><input type="number" id="bmiH" min="120" max="230"></div>
+            </div>
+            <div class="calc-actions"><button type="button" class="btn btn-primary" onclick="calcBMI()">محاسبه</button></div>
+            <div class="calc-result" id="bmiResult"><div class="result-main" id="bmiValue">—</div><div class="result-class" id="bmiClass"></div><div class="result-note" id="bmiNote"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card" id="formula-bmr">
+        <div class="formula-card-head"><div class="formula-icon"><i class="fas fa-fire"></i></div><div><h3>BMR و TDEE</h3><div class="formula-en">Mifflin–St Jeor</div></div></div>
+        <div class="formula-card-body">
+          <div class="formula-eq">مرد: 10w+6.25h−5a+5 &nbsp;|&nbsp; زن: 10w+6.25h−5a−161</div>
+          <p class="formula-desc">BMR انرژی استراحت؛ TDEE با ضریب فعالیت.</p>
+          <div class="calc-box"><h4>محاسبه‌گر</h4>
+            <div class="calc-grid">
+              <div class="form-group"><label>جنسیت</label><select id="bmrSex"><option value="male">مرد</option><option value="female">زن</option></select></div>
+              <div class="form-group"><label>سن</label><input type="number" id="bmrAge" min="15" max="90"></div>
+              <div class="form-group"><label>وزن (kg)</label><input type="number" id="bmrW" min="30" max="250" step="0.1"></div>
+              <div class="form-group"><label>قد (cm)</label><input type="number" id="bmrH" min="120" max="230"></div>
+              <div class="form-group"><label>فعالیت</label><select id="bmrAct"><option value="1.2">کم‌تحرک</option><option value="1.375">سبک</option><option value="1.55" selected>متوسط</option><option value="1.725">زیاد</option><option value="1.9">بسیار زیاد</option></select></div>
+            </div>
+            <div class="calc-actions"><button type="button" class="btn btn-primary" onclick="calcBMR()">محاسبه</button></div>
+            <div class="calc-result" id="bmrResult"><div class="result-main" id="bmrValue">—</div><div class="result-note" id="bmrNote"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card" id="formula-orm">
+        <div class="formula-card-head"><div class="formula-icon"><i class="fas fa-dumbbell"></i></div><div><h3>یک تکرار بیشینه (1RM)</h3><div class="formula-en">Epley · Brzycki</div></div></div>
+        <div class="formula-card-body">
+          <div class="formula-eq">1RM = w × (1 + r/30)</div>
+          <p class="formula-desc">برآورد حداکثر وزن یک‌تکراره از وزن و تکرار زیربیشینه.</p>
+          <div class="calc-box"><h4>محاسبه‌گر</h4>
+            <div class="calc-grid">
+              <div class="form-group"><label>وزن (kg)</label><input type="number" id="ormW" min="1" max="500" step="0.5"></div>
+              <div class="form-group"><label>تکرار</label><input type="number" id="ormR" min="1" max="20"></div>
+            </div>
+            <div class="calc-actions"><button type="button" class="btn btn-primary" onclick="calc1RM()">محاسبه</button></div>
+            <div class="calc-result" id="ormResult"><div class="result-main" id="ormValue">—</div><div class="result-note" id="ormNote"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card" id="formula-ibw">
+        <div class="formula-card-head"><div class="formula-icon"><i class="fas fa-balance-scale"></i></div><div><h3>وزن ایده‌آل</h3><div class="formula-en">Devine</div></div></div>
+        <div class="formula-card-body">
+          <div class="formula-eq">مرد: 50+2.3×(in−60) &nbsp;|&nbsp; زن: 45.5+2.3×(in−60)</div>
+          <p class="formula-desc">وزن ایده‌آل تقریبی بر اساس قد و جنسیت.</p>
+          <div class="calc-box"><h4>محاسبه‌گر</h4>
+            <div class="calc-grid">
+              <div class="form-group"><label>جنسیت</label><select id="ibwSex"><option value="male">مرد</option><option value="female">زن</option></select></div>
+              <div class="form-group"><label>قد (cm)</label><input type="number" id="ibwH" min="140" max="220"></div>
+            </div>
+            <div class="calc-actions"><button type="button" class="btn btn-primary" onclick="calcIBW()">محاسبه</button></div>
+            <div class="calc-result" id="ibwResult"><div class="result-main" id="ibwValue">—</div><div class="result-note" id="ibwNote"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card" id="formula-whr">
+        <div class="formula-card-head"><div class="formula-icon"><i class="fas fa-ruler-horizontal"></i></div><div><h3>نسبت کمر به باسن (WHR)</h3><div class="formula-en">waist ÷ hip</div></div></div>
+        <div class="formula-card-body">
+          <div class="formula-eq">WHR = دور کمر ÷ دور باسن</div>
+          <p class="formula-desc">شاخص توزیع چربی و خطر متابولیک.</p>
+          <div class="calc-box"><h4>محاسبه‌گر</h4>
+            <div class="calc-grid">
+              <div class="form-group"><label>جنسیت</label><select id="whrSex"><option value="male">مرد</option><option value="female">زن</option></select></div>
+              <div class="form-group"><label>دور کمر (cm)</label><input type="number" id="whrW" min="40" max="200"></div>
+              <div class="form-group"><label>دور باسن (cm)</label><input type="number" id="whrH" min="50" max="200"></div>
+            </div>
+            <div class="calc-actions"><button type="button" class="btn btn-primary" onclick="calcWHR()">محاسبه</button></div>
+            <div class="calc-result" id="whrResult"><div class="result-main" id="whrValue">—</div><div class="result-class" id="whrClass"></div><div class="result-note" id="whrNote"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card" id="formula-cooper">
+        <div class="formula-card-head"><div class="formula-icon"><i class="fas fa-running"></i></div><div><h3>تست کوپر — VO₂max</h3><div class="formula-en">(d − 504.9) / 44.73</div></div></div>
+        <div class="formula-card-body">
+          <div class="formula-eq">VO<sub>2</sub>max = (مسافت ۱۲ دقیقه m − ۵۰۴.۹) ÷ ۴۴.۷۳</div>
+          <p class="formula-desc">مسافت طی‌شده در ۱۲ دقیقه دویدن/راه رفتن را وارد کنید.</p>
+          <div class="calc-box"><h4>محاسبه‌گر</h4>
+            <div class="calc-grid"><div class="form-group"><label>مسافت (متر)</label><input type="number" id="coopD" min="500" max="5000" placeholder="۲۴۰۰"></div></div>
+            <div class="calc-actions"><button type="button" class="btn btn-primary" onclick="calcCooper()">محاسبه</button></div>
+            <div class="calc-result" id="coopResult"><div class="result-main" id="coopValue">—</div><div class="result-note" id="coopNote"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card" id="formula-met">
+        <div class="formula-card-head"><div class="formula-icon"><i class="fas fa-bolt"></i></div><div><h3>MET و کالری</h3><div class="formula-en">kcal ≈ MET × kg × h</div></div></div>
+        <div class="formula-card-body">
+          <div class="formula-eq">کالری ≈ MET × وزن × زمان(ساعت)</div>
+          <p class="formula-desc">یک MET ≈ ۳.۵ ml O₂/kg/min در استراحت.</p>
+          <div class="calc-box"><h4>محاسبه‌گر</h4>
+            <div class="calc-grid">
+              <div class="form-group"><label>MET</label><input type="number" id="metVal" min="0.9" max="20" step="0.1" placeholder="۷"></div>
+              <div class="form-group"><label>وزن (kg)</label><input type="number" id="metW" min="30" max="200" step="0.1"></div>
+              <div class="form-group"><label>مدت (دقیقه)</label><input type="number" id="metMin" min="1" max="600"></div>
+            </div>
+            <p class="calc-hint">نمونه: پیاده‌روی ۳–۴ · دوچرخه ۸–۱۰ · دویدن ≈ ۱۰</p>
+            <div class="calc-actions"><button type="button" class="btn btn-primary" onclick="calcMET()">محاسبه</button></div>
+            <div class="calc-result" id="metResult"><div class="result-main" id="metValue">—</div><div class="result-note" id="metNote"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="publications">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">PUBLICATIONS</span>
+        <h2 class="section-title">مقالات علمی</h2>
+      </div>
+      <div class="article-item">
+        <h3>The Effect of Resveratrol with Interval Training On Oxidative Stress Biomarkers and Liver Enzymes in Men with Non-Alcoholic Fatty Liver Disease</h3>
+        <p>مقاله منتشر شده در مجله Journal of Nutrition and Food Security</p>
+        <a class="btn btn-ghost" style="padding:8px 16px;font-size:0.86rem;" href="https://jnfh.mums.ac.ir/article_27842.html" target="_blank" rel="noopener">دانلود مقاله</a>
+      </div>
+      <div class="article-item">
+        <h3>ارتباط بین سطوح ویتامین D با درصد چربی و عملکرد ورزشی مردان ورزشکار تمرین کرده</h3>
+        <p>ارائه شده در کنگره ملی علوم ورزشی</p>
+        <a class="btn btn-ghost" style="padding:8px 16px;font-size:0.86rem;" href="https://civilica.com/doc/1151890/" target="_blank" rel="noopener">دانلود مقاله</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">SERVICES</span>
+        <h2 class="section-title">خدمات تخصصی</h2>
+        <p style="color:var(--muted);margin-top:8px;font-size:0.92rem;">برنامه‌های شخصی‌سازی‌شده بر اساس علم فیزیولوژی ورزشی</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-dumbbell"></i></div>
+          <h3>برنامه‌نویسی تمرین ورزشی</h3>
+          <p>برنامه تمرینی کاملاً شخصی‌سازی شده برای ورزشکاران، افراد عادی و بیماران خاص</p>
+          <button type="button" class="btn btn-primary" onclick="go('contact')">سفارش برنامه</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-apple-alt"></i></div>
+          <h3>برنامه‌نویسی تغذیه ورزشی</h3>
+          <p>رژیم غذایی تخصصی متناسب با هدف شما (کاهش وزن، افزایش عضله، درمان بیماری)</p>
+          <button type="button" class="btn btn-primary" onclick="go('contact')">سفارش برنامه</button>
+        </div>
+      
+        <div class="service-card service-card-formulas" onclick="go('formulas')" role="button" tabindex="0">
+          <div class="service-icon"><i class="fas fa-calculator"></i></div>
+          <h3>فرمول‌های فیزیولوژی ورزشی</h3>
+          <p>محاسبه‌گرهای علمی: VO₂max، ضربان هدف، BMR، یک‌تکرار بیشینه، BMI و سایر فرمول‌ها</p>
+          <button type="button" class="btn btn-primary" onclick="event.stopPropagation();go('formulas')">مشاهده و محاسبه</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">CV</span>
+        <h2 class="section-title">سوابق علمی و حرفه‌ای</h2>
+      </div>
+      <div class="box">
+        <ul class="exp-list">
+          <li><strong>استاد دانشگاه</strong> — تدریس در دانشگاه آزاد اسلامی</li>
+          <li><strong>مدرس دوره‌های مربیگری و دانش‌افزایی بین‌المللی</strong> — از سال ۱۳۹۹ تا کنون</li>
+          <li><strong>دبیر کمیته آموزش انجمن‌های ورزش‌های رزمی استان تهران</strong> — از سال ۱۴۰۳ تا ۱۴۰۴</li>
+          <li><strong>مربی ورزشی</strong> — از سال ۱۳۹۶ تا کنون</li>
+          <li><strong>معلم ورزش</strong></li>
+          <li><strong>دکتری تخصصی فیزیولوژی ورزشی</strong> — دانشگاه آزاد کردستان ۱۳۹۹–۱۴۰۵</li>
+          <li><strong>کارشناسی ارشد فیزیولوژی ورزشی</strong> — دانشگاه ملی کردستان ۱۳۹۷–۱۳۹۹</li>
+          <li><strong>کارشناسی دبیری تربیت بدنی</strong> — دانشگاه آزاد خرم‌آباد ۱۳۹۵–۱۳۹۷</li>
+          <li><strong>کاردانی تربیت بدنی</strong> — دانشگاه ملی خرم‌آباد ۱۳۹۳–۱۳۹۵</li>
+          <li><strong>هنرستان تربیت بدنی خرم‌آباد</strong> — ۱۳۹۰–۱۳۹۳</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">CONTACT</span>
+        <h2 class="section-title">ارتباط با من</h2>
+      </div>
+      <div class="social-row">
+        <a class="social-btn" href="https://www.instagram.com/farhadnikouseresht?rpxt=OXU2dTNqcjk2OWNu" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>
+        <a class="social-btn" href="https://youtube.com/@farhadnikouseresht?si=QpXFMee0zZAzuQ4y" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Youtube</a>
+      </div>
+      <div class="box" style="max-width:540px;margin:0 auto;">
+        <form action="https://formspree.io/f/xaqgnrrr" method="POST">
+          <div class="form-group"><label>نام و نام خانوادگی</label><input type="text" name="name" required placeholder="نام کامل"></div>
+          <div class="form-group"><label>ایمیل</label><input type="email" name="email" required placeholder="email@example.com"></div>
+          <div class="form-group"><label>موضوع</label><input type="text" name="subject" required placeholder="موضوع پیام"></div>
+          <div class="form-group"><label>پیام</label><textarea name="message" rows="4" required placeholder="توضیحات..."></textarea></div>
+          <button type="submit" class="btn btn-primary btn-full">ارسال پیام</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© ۲۰۲۶ دکتر فرهاد نیکوسرشت — تمامی حقوق محفوظ است.</p>
+  </footer>
+
+  <script>
+
+    function go(id) {
+      var sections = document.querySelectorAll('.section');
+      for (var i = 0; i < sections.length; i++) {
+        sections[i].classList.remove('on');
+      }
+      var target = document.getElementById(id);
+      if (target) target.classList.add('on');
+
+      var items = document.querySelectorAll('.nav-item');
+      for (var j = 0; j < items.length; j++) {
+        if (items[j].getAttribute('data-go') === id) {
+          items[j].classList.add('active');
+        } else {
+          items[j].classList.remove('active');
+        }
+      }
+
+      var nav = document.getElementById('nav');
+      if (nav) nav.classList.remove('open');
+
+      window.scrollTo(0, 0);
+    }
+
+    function toggleDetails(card) {
+      var d = card.querySelector('.class-details');
+      if (!d) return;
+      var open = d.style.display === 'block';
+      var all = document.querySelectorAll('.class-details');
+      for (var i = 0; i < all.length; i++) all[i].style.display = 'none';
+      d.style.display = open ? 'none' : 'block';
+    }
+
+    function toggleForm() {
+      var f = document.getElementById('internForm');
+      if (!f) return;
+      f.style.display = f.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function showFormula(id) {
+      var cards = document.querySelectorAll('.formula-card');
+      for (var i = 0; i < cards.length; i++) cards[i].classList.remove('active');
+      var el = document.getElementById('formula-' + id);
+      if (el) el.classList.add('active');
+      var btns = document.querySelectorAll('#formulaNav button');
+      for (var j = 0; j < btns.length; j++) {
+        if (btns[j].getAttribute('data-formula') === id) btns[j].classList.add('active');
+        else btns[j].classList.remove('active');
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function calcVO2Max() {
+      var age = parseFloat(document.getElementById('vo2Age').value);
+      var hrRest = parseFloat(document.getElementById('vo2HrRest').value);
+      var hrMaxIn = document.getElementById('vo2HrMax').value;
+      var weightIn = document.getElementById('vo2Weight').value;
+      if (!age || age < 10 || age > 90) { alert('سن را بین ۱۰ تا ۹۰ وارد کنید.'); return; }
+      if (!hrRest || hrRest < 30 || hrRest > 120) { alert('ضربان استراحت نامعتبر است.'); return; }
+      var hrMax = hrMaxIn ? parseFloat(hrMaxIn) : (220 - age);
+      if (hrMax <= hrRest) { alert('ضربان بیشینه باید از استراحت بیشتر باشد.'); return; }
+      var vo2 = Math.round(15.3 * (hrMax / hrRest) * 10) / 10;
+      var absText = '';
+      if (weightIn) {
+        var w = parseFloat(weightIn);
+        if (w >= 30) absText = ' · مطلق ≈ ' + ((vo2 * w) / 1000).toFixed(2) + ' L/min';
+      }
+      document.getElementById('vo2Value').innerHTML = vo2 + ' <span>ml/kg/min</span>';
+      document.getElementById('vo2Class').textContent = 'برآورد آموزشی — جایگزین تست آزمایشگاهی نیست';
+      document.getElementById('vo2Note').textContent = 'HR max: ' + Math.round(hrMax) + ' · HR rest: ' + Math.round(hrRest) + absText;
+      document.getElementById('vo2Result').classList.add('show');
+    }
+    function resetVO2Max() {
+      ['vo2Age','vo2HrRest','vo2HrMax','vo2Weight'].forEach(function(id){
+        var e = document.getElementById(id); if (e) e.value = '';
+      });
+      var r = document.getElementById('vo2Result');
+      if (r) r.classList.remove('show');
+    }
+    function calcKarvonen() {
+      var age = parseFloat(document.getElementById('kvAge').value);
+      var rest = parseFloat(document.getElementById('kvRest').value);
+      var low = parseFloat(document.getElementById('kvLow').value) || 60;
+      var high = parseFloat(document.getElementById('kvHigh').value) || 80;
+      var maxIn = document.getElementById('kvMax').value;
+      if (!age || !rest) { alert('سن و ضربان استراحت را وارد کنید.'); return; }
+      var hrMax = maxIn ? parseFloat(maxIn) : (220 - age);
+      var hrr = hrMax - rest;
+      var tLow = Math.round(rest + (low / 100) * hrr);
+      var tHigh = Math.round(rest + (high / 100) * hrr);
+      document.getElementById('kvValue').innerHTML = tLow + ' – ' + tHigh + ' <span>bpm</span>';
+      document.getElementById('kvNote').textContent = 'HRR=' + Math.round(hrr) + ' · HRmax=' + Math.round(hrMax) + ' · شدت ' + low + '–' + high + '%';
+      document.getElementById('kvResult').classList.add('show');
+    }
+    function calcHRmax() {
+      var age = parseFloat(document.getElementById('hrmAge').value);
+      if (!age) { alert('سن را وارد کنید.'); return; }
+      var fox = 220 - age;
+      var tanaka = Math.round(208 - 0.7 * age);
+      var gellish = Math.round(207 - 0.7 * age);
+      document.getElementById('hrmValue').innerHTML = tanaka + ' <span>bpm (Tanaka)</span>';
+      document.getElementById('hrmNote').textContent = 'Fox: ' + fox + ' · Tanaka: ' + tanaka + ' · Gellish: ' + gellish;
+      document.getElementById('hrmResult').classList.add('show');
+    }
+    function calcBMI() {
+      var w = parseFloat(document.getElementById('bmiW').value);
+      var h = parseFloat(document.getElementById('bmiH').value);
+      if (!w || !h) { alert('وزن و قد را وارد کنید.'); return; }
+      var bmi = Math.round((w / Math.pow(h / 100, 2)) * 10) / 10;
+      var label = bmi < 18.5 ? 'کم‌وزن' : bmi < 25 ? 'نرمال' : bmi < 30 ? 'اضافه‌وزن' : 'چاقی';
+      document.getElementById('bmiValue').innerHTML = bmi + ' <span>kg/m²</span>';
+      document.getElementById('bmiClass').textContent = 'طبقه‌بندی: ' + label;
+      document.getElementById('bmiNote').textContent = 'WHO: <18.5 کم‌وزن · 18.5–24.9 نرمال · 25–29.9 اضافه‌وزن · ≥30 چاقی';
+      document.getElementById('bmiResult').classList.add('show');
+    }
+    function calcBMR() {
+      var sex = document.getElementById('bmrSex').value;
+      var age = parseFloat(document.getElementById('bmrAge').value);
+      var w = parseFloat(document.getElementById('bmrW').value);
+      var h = parseFloat(document.getElementById('bmrH').value);
+      var act = parseFloat(document.getElementById('bmrAct').value);
+      if (!age || !w || !h) { alert('همه فیلدها را پر کنید.'); return; }
+      var bmr = sex === 'male' ? (10 * w + 6.25 * h - 5 * age + 5) : (10 * w + 6.25 * h - 5 * age - 161);
+      bmr = Math.round(bmr);
+      var tdee = Math.round(bmr * act);
+      document.getElementById('bmrValue').innerHTML = bmr + ' <span>kcal/day BMR</span>';
+      document.getElementById('bmrNote').textContent = 'TDEE ≈ ' + tdee + ' kcal/روز';
+      document.getElementById('bmrResult').classList.add('show');
+    }
+    function calc1RM() {
+      var w = parseFloat(document.getElementById('ormW').value);
+      var r = parseFloat(document.getElementById('ormR').value);
+      if (!w || !r) { alert('وزن و تکرار را وارد کنید.'); return; }
+      var epley = Math.round(w * (1 + r / 30) * 10) / 10;
+      var brzycki = r === 1 ? w : Math.round(w * (36 / (37 - r)) * 10) / 10;
+      document.getElementById('ormValue').innerHTML = epley + ' <span>kg (Epley)</span>';
+      document.getElementById('ormNote').textContent = 'Brzycki ≈ ' + brzycki + ' kg';
+      document.getElementById('ormResult').classList.add('show');
+    }
+    function calcIBW() {
+      var sex = document.getElementById('ibwSex').value;
+      var h = parseFloat(document.getElementById('ibwH').value);
+      if (!h) { alert('قد را وارد کنید.'); return; }
+      var over5 = Math.max(0, h / 2.54 - 60);
+      var ibw = Math.round(((sex === 'male' ? 50 : 45.5) + 2.3 * over5) * 10) / 10;
+      document.getElementById('ibwValue').innerHTML = ibw + ' <span>kg</span>';
+      document.getElementById('ibwNote').textContent = 'فرمول Devine · محدوده تقریبی ±۱۰٪';
+      document.getElementById('ibwResult').classList.add('show');
+    }
+    function calcWHR() {
+      var sex = document.getElementById('whrSex').value;
+      var waist = parseFloat(document.getElementById('whrW').value);
+      var hip = parseFloat(document.getElementById('whrH').value);
+      if (!waist || !hip) { alert('دور کمر و باسن را وارد کنید.'); return; }
+      var whr = Math.round((waist / hip) * 100) / 100;
+      var risk = 'کم';
+      if (sex === 'male') {
+        if (whr >= 1) risk = 'بالا';
+        else if (whr >= 0.9) risk = 'متوسط';
+      } else {
+        if (whr >= 0.85) risk = 'بالا';
+        else if (whr >= 0.8) risk = 'متوسط';
+      }
+      document.getElementById('whrValue').textContent = whr;
+      document.getElementById('whrClass').textContent = 'خطر تقریبی: ' + risk;
+      document.getElementById('whrNote').textContent = sex === 'male'
+        ? 'مرد: کم <0.90 · متوسط 0.90–0.99 · بالا ≥1.0'
+        : 'زن: کم <0.80 · متوسط 0.80–0.84 · بالا ≥0.85';
+      document.getElementById('whrResult').classList.add('show');
+    }
+    function calcCooper() {
+      var d = parseFloat(document.getElementById('coopD').value);
+      if (!d || d < 500) { alert('مسافت را به متر وارد کنید.'); return; }
+      var vo2 = Math.round(((d - 504.9) / 44.73) * 10) / 10;
+      document.getElementById('coopValue').innerHTML = vo2 + ' <span>ml/kg/min</span>';
+      document.getElementById('coopNote').textContent = 'مسافت: ' + d + ' m · Cooper';
+      document.getElementById('coopResult').classList.add('show');
+    }
+    function calcMET() {
+      var met = parseFloat(document.getElementById('metVal').value);
+      var w = parseFloat(document.getElementById('metW').value);
+      var min = parseFloat(document.getElementById('metMin').value);
+      if (!met || !w || !min) { alert('همه فیلدها را پر کنید.'); return; }
+      var kcal = Math.round(met * w * (min / 60));
+      document.getElementById('metValue').innerHTML = kcal + ' <span>kcal</span>';
+      document.getElementById('metNote').textContent = met + ' MET × ' + w + ' kg × ' + (min / 60).toFixed(2) + ' h';
+      document.getElementById('metResult').classList.add('show');
+    }
+
+    // Init on DOM ready
+    function initSite() {
+      var menuBtn = document.getElementById('menuBtn');
+      if (menuBtn) {
+        menuBtn.onclick = function (e) {
+          e.stopPropagation();
+          var nav = document.getElementById('nav');
+          if (nav) nav.classList.toggle('open');
+        };
+      }
+
+      var navItems = document.querySelectorAll('.nav-item');
+      for (var i = 0; i < navItems.length; i++) {
+        navItems[i].onclick = function () {
+          var id = this.getAttribute('data-go');
+          if (id) go(id);
+        };
+      }
+
+      document.addEventListener('click', function (e) {
+        var nav = document.getElementById('nav');
+        var btn = document.getElementById('menuBtn');
+        if (!nav || !nav.classList.contains('open')) return;
+        if (nav.contains(e.target) || (btn && btn.contains(e.target))) return;
+        nav.classList.remove('open');
+      });
+
+      // Ticker
+      var track = document.getElementById('tickerTrack');
+      if (track) {
+        var items = [
+          '<span class="ticker-item"><i class="fas fa-chalkboard-teacher"></i> <strong>فیزیولوژی انسان</strong> — دانشگاه تهران شمال</span><span class="ticker-sep">◆</span>',
+          '<span class="ticker-item"><i class="fas fa-heartbeat"></i> <strong>فیزیولوژی ورزش</strong> — تهران شمال پنجشنبه ۰۹:۱۶–۱۱:۰۰ کلاس ۴۱۳</span><span class="ticker-sep">◆</span>',
+          '<span class="ticker-item"><i class="fas fa-heartbeat"></i> <strong>فیزیولوژی ورزش</strong> — پرند یکشنبه ۱۵:۱۵–۱۷:۰۰ طبقه دوم سوله</span><span class="ticker-sep">◆</span>',
+          '<span class="ticker-item"><i class="fas fa-child"></i> <strong>رشد و یادگیری حرکتی</strong> — پرند یکشنبه ۱۳:۳۰–۱۵:۰۰ طبقه دوم سوله</span><span class="ticker-sep">◆</span>',
+          '<span class="ticker-item"><i class="fas fa-brain"></i> <strong>ورزش‌های جسمی ذهنی</strong> — تهران شمال پنجشنبه ۱۳:۳۰–۱۶:۳۰ سوله چندمنظوره</span><span class="ticker-sep">◆</span>'
+        ];
+        var htmlTicker = '';
+        for (var r = 0; r < 8; r++) htmlTicker += items.join('');
+        track.innerHTML = htmlTicker;
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSite);
+    } else {
+      initSite();
+    }
+
+  </script>
+</body>
+</html>
