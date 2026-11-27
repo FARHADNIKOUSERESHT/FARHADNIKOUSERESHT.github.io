@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دکتر فرهاد نیکوسرشت | Exercise Physiology</title>
+  <link rel="stylesheet" href="https://v2.fontapi.ir/css/vazirmatn:300,400,500,600,700,800,900">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --navy: #0b1c33;
+      --navy-mid: #122844;
+      --navy-light: #1a3555;
+      --gold: #c5a46e;
+      --gold-bright: #d4b87a;
+      --gold-dim: rgba(197, 164, 110, 0.15);
+      --cream: #f4f0e6;
+      --text: #e8e4d9;
+      --muted: #9aa8bc;
+      --border: rgba(197, 164, 110, 0.18);
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.85;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .bg-academic {
+      position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #0b1c33;
+    }
+    .bg-academic::before {
+      content: '';
+      position: absolute; inset: -12%;
+      background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover; background-position: center 40%;
+      animation: kenBurns 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes kenBurns {
+      0%   { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.12) translate(-2%, -1%); }
+    }
+    .bg-academic::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(11,28,51,0.82) 0%, rgba(12,30,52,0.85) 45%, rgba(11,28,51,0.92) 100%),
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(197,164,110,0.07), transparent 55%);
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* نوار تبلیغات بی‌نهایت */
+    .class-ticker {
+      position: fixed; top: 0; right: 0; left: 0; z-index: 1100;
+      height: 38px; overflow: hidden;
+      background: linear-gradient(90deg, #081528, #0f2a4a, #081528);
+      border-bottom: 1px solid rgba(197, 164, 110, 0.35);
+      display: flex; align-items: center; direction: ltr;
+    }
+    .class-ticker-track {
+      display: flex; width: max-content; white-space: nowrap;
+      animation: tickerMove 70s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0 28px; font-size: 0.84rem; color: #e8e4d9; flex-shrink: 0;
+    }
+    .ticker-item i, .ticker-item strong { color: var(--gold); }
+    .ticker-sep { color: rgba(197,164,110,0.45); padding: 0 6px; flex-shrink: 0; }
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    
+    
+    
+    /* ===== Homepage — Professional Academic (no photo) ===== */
+    .hero {
+      min-height: calc(100vh - 38px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 0 72px;
+      position: relative;
+    }
+    .faculty-wrap {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    .faculty-profile {
+      position: relative;
+      background: linear-gradient(165deg, rgba(18,40,68,0.88) 0%, rgba(11,28,51,0.92) 100%);
+      border: 1px solid rgba(197,164,110,0.28);
+      border-radius: 6px;
+      box-shadow:
+        0 28px 70px rgba(0,0,0,0.42),
+        0 0 0 1px rgba(255,255,255,0.03) inset;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .faculty-topbar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold) 0%, #d4b87a 50%, transparent 100%);
+    }
+    .faculty-inner {
+      padding: 44px 48px 40px;
+      text-align: center;
+    }
+    .faculty-seal {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      background: rgba(197,164,110,0.08);
+    }
+    .faculty-dept {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .faculty-name {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 4.2vw, 2.7rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.2;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+    .faculty-name-en {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1rem;
+      color: rgba(197,164,110,0.9);
+      font-style: italic;
+      margin: 0 0 18px;
+    }
+    .faculty-subtitle {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin: 0 0 8px;
+    }
+    .faculty-tagline {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+      line-height: 1.7;
+    }
+    .faculty-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 28px;
+      opacity: 0.65;
+    }
+    .faculty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn-faculty {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+    }
+    .btn-faculty-primary {
+      background: linear-gradient(135deg, #c5a46e, #d4b87a);
+      color: #0b1c33;
+      box-shadow: 0 8px 22px rgba(197,164,110,0.22);
+    }
+    .btn-faculty-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(197,164,110,0.32);
+    }
+    .btn-faculty-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(197,164,110,0.4);
+    }
+    .btn-faculty-outline:hover {
+      border-color: var(--gold);
+      background: rgba(197,164,110,0.1);
+    }
+    .faculty-footer-note {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-style: italic;
+      letter-spacing: 0.04em;
+    }
+    @media (max-width: 560px) {
+      .faculty-inner { padding: 32px 22px 28px; }
+      .faculty-name { font-size: 1.75rem; }
+    }
+
+    /* هدر */
+    .header {
+      position: fixed; top: 38px; right: 0; left: 0; z-index: 1050;
+      background: rgba(11, 28, 51, 0.95);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 16px; position: relative;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: inherit; cursor: pointer;
+    }
+    .logo-crest {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid var(--gold); background: var(--navy-mid);
+      color: var(--gold); display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; font-family: Georgia, serif;
+    }
+    .logo-text strong { display: block; font-size: 0.92rem; color: var(--cream); }
+    .logo-text span { font-size: 0.68rem; color: var(--gold); }
+
+    .nav { display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-end; }
+    .nav-item {
+      color: var(--muted); padding: 8px 12px; border-radius: 4px;
+      font-size: 0.84rem; font-weight: 500; border: none;
+      background: transparent; cursor: pointer; font-family: inherit;
+      transition: 0.2s;
+    }
+    .nav-item:hover { color: var(--cream); background: rgba(197,164,110,0.1); }
+    .nav-item.active { color: var(--gold); background: var(--gold-dim); font-weight: 600; }
+
+    .menu-toggle {
+      display: none; width: 42px; height: 42px;
+      border: 1px solid var(--border); border-radius: 6px;
+      background: transparent; color: var(--gold);
+      font-size: 1.15rem; cursor: pointer;
+    }
+
+    /* Hero */
+    
+    
+    
+    .eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.15em; color: var(--gold);
+      font-weight: 600; margin-bottom: 16px;
+    }
+    
+    .subtitle { font-size: 1.12rem; color: var(--gold-bright); margin-bottom: 6px; }
+    .tagline { font-size: 0.95rem; color: var(--muted); margin-bottom: 28px; }
+    
+    
+    
+    
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 28px; border-radius: 4px; font-weight: 600; font-size: 0.92rem;
+      text-decoration: none; border: none; cursor: pointer; font-family: inherit;
+      transition: 0.25s;
+    }
+    .btn-primary {
+      background: var(--gold); color: #0b1c33;
+      box-shadow: 0 6px 20px rgba(197,164,110,0.3);
+    }
+    .btn-primary:hover { background: var(--gold-bright); transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent; color: var(--cream); border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-full { width: 100%; }
+
+    /* Sections */
+    .section { display: none; padding: 110px 0 70px; }
+    .section.on { display: block; }
+    .section-header { text-align: center; margin-bottom: 32px; }
+    .section-tag {
+      display: inline-block; padding: 4px 14px; border: 1px solid var(--border);
+      color: var(--gold); font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.08em; margin-bottom: 10px;
+    }
+    .section-title { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; color: var(--cream); }
+
+    .box {
+      background: var(--navy-mid); border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--gold); border-radius: 4px;
+      padding: 32px 28px; box-shadow: var(--shadow);
+    }
+
+    .class-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;
+    }
+    .class-card {
+      background: var(--navy-mid); border: 1px solid var(--border-soft);
+      border-radius: 4px; padding: 20px; cursor: pointer; transition: 0.25s;
+      border-right: 3px solid transparent;
+    }
+    .class-card:hover { border-right-color: var(--gold); background: var(--navy-light); }
+    .class-card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--cream); }
+    .class-info { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+    .class-details { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
+    .class-details a {
+      display: inline-flex; align-items: center; gap: 6px; margin: 4px 4px 0 0;
+      padding: 8px 12px; background: rgba(197,164,110,0.1); border-radius: 3px;
+      font-size: 0.82rem; font-weight: 600; text-decoration: none; color: var(--gold);
+      border: 1px solid var(--border);
+    }
+    .class-details a:hover { background: var(--gold); color: var(--navy); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;
+    }
+    .service-card {
+      background: var(--navy-mid); border: 1px solid var(--border-soft);
+      border-radius: 4px; padding: 26px 20px; text-align: center; transition: 0.25s;
+      border-top: 3px solid transparent;
+    }
+    .service-card:hover { border-top-color: var(--gold); transform: translateY(-3px); }
+    .service-icon {
+      width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; color: var(--gold);
+    }
+    .service-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--cream); }
+    .service-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+    .article-item {
+      background: var(--navy-mid); border: 1px solid var(--border-soft);
+      border-radius: 4px; padding: 20px; margin-bottom: 12px;
+      border-right: 3px solid var(--gold);
+    }
+    .article-item h3 { font-size: 1rem; margin-bottom: 8px; color: var(--cream); line-height: 1.5; }
+    .article-item p { color: var(--muted); font-size: 0.88rem; margin-bottom: 10px; }
+
+    .exp-list { list-style: none; }
+    .exp-list li {
+      position: relative; padding: 12px 0 12px 0; padding-right: 26px;
+      border-bottom: 1px solid var(--border-soft); font-size: 0.96rem;
+    }
+    .exp-list li:last-child { border-bottom: none; }
+    .exp-list li::before {
+      content: ''; position: absolute; right: 0; top: 18px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 0 3px var(--gold-dim);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block; font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 6px; color: var(--muted);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px 14px; border-radius: 3px;
+      border: 1px solid var(--border-soft); background: rgba(0,0,0,0.25);
+      font-family: inherit; font-size: 0.94rem; color: var(--text);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-dim);
+    }
+
+    .social-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .social-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 160px; height: 44px; border: 1px solid var(--border); border-radius: 3px;
+      color: var(--cream); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .footer {
+      text-align: center; padding: 28px 0 40px; color: var(--muted);
+      font-size: 0.84rem; border-top: 1px solid var(--border-soft); margin-top: 20px;
+    }
+
+    /* موبایل */
+    @media (max-width: 900px) {
+      .menu-toggle { display: flex; align-items: center; justify-content: center; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 12px; left: 12px;
+        flex-direction: column;
+        background: #0e2238;
+        border: 1px solid rgba(197,164,110,0.3);
+        border-radius: 8px;
+        padding: 10px;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+        z-index: 2000;
+      }
+      .nav.open { display: flex; }
+      .nav .nav-item {
+        width: 100%; text-align: right; padding: 14px 16px;
+        font-size: 0.95rem;
+      }
+    }
+    @media (max-width: 480px) {
+      
+      
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-academic"></div>
+
+  <!-- نوار تبلیغات -->
+  <div class="class-ticker">
+    <div class="class-ticker-track" id="tickerTrack">
+      <!-- با JS پر می‌شود تا حلقه بی‌نهایت باشد -->
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a class="logo" href="javascript:void(0)" onclick="go('home')">
+        <div class="logo-crest">FN</div>
+        <div class="logo-text">
+          <strong>دکتر فرهاد نیکوسرشت</strong>
+          <span>Ph.D · Exercise Physiology</span>
+        </div>
+      </a>
+      <button type="button" class="menu-toggle" id="menuBtn" aria-label="منو">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav" id="nav">
+        <button type="button" class="nav-item active" data-go="home">خانه</button>
+        <button type="button" class="nav-item" data-go="about">بیوگرافی</button>
+        <button type="button" class="nav-item" data-go="classes">کلاس‌ها</button>
+        <button type="button" class="nav-item" data-go="internship">کارورزی</button>
+        <button type="button" class="nav-item" data-go="formulas">فرمول‌ها</button>
+        <button type="button" class="nav-item" data-go="publications">مقالات</button>
+        <button type="button" class="nav-item" data-go="services">خدمات</button>
+        <button type="button" class="nav-item" data-go="experience">سوابق</button>
+        <button type="button" class="nav-item" data-go="contact">ارتباط</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME -->
+        <section class="section on" id="home">
+    <div class="hero">
+      <div class="faculty-wrap">
+        <article class="faculty-profile">
+          <div class="faculty-topbar"></div>
+          <div class="faculty-inner">
+            <div class="faculty-seal"><i class="fas fa-university"></i></div>
+            <p class="faculty-dept">Academic Profile</p>
+            <h1 class="faculty-name">فرهاد نیکوسرشت</h1>
+            <p class="faculty-name-en">Dr. Farhad Nikouseresht</p>
+            <p class="faculty-subtitle">دکتری تخصصی (Ph.D) فیزیولوژی ورزشی</p>
+            <p class="faculty-tagline">استاد دانشگاه · پژوهشگر · متخصص عملکرد ورزشی</p>
+            <div class="faculty-divider"></div>
+            <div class="faculty-actions">
+              <button type="button" class="btn-faculty btn-faculty-primary" onclick="go('services')">مشاهده خدمات</button>
+              <button type="button" class="btn-faculty btn-faculty-outline" onclick="go('contact')">ارتباط با من</button>
+            </div>
+            <p class="faculty-footer-note">Faculty profile · Exercise Physiology</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ABOUT</span>
+        <h2 class="section-title">بیوگرافی</h2>
+      </div>
+      <div class="box">
+        <h3 style="color:var(--gold);margin-bottom:12px;font-size:1.25rem;">دکتر فرهاد نیکوسرشت</h3>
+        <p style="margin-bottom:12px;">دکتری تخصصی Ph.D فیزیولوژی ورزشی. استاد دانشگاه. فیزیولوژیست. پژوهشگر فیزیولوژی ورزشی.</p>
+        <p style="margin-bottom:12px;">متخصص برنامه‌نویسی تمرین ورزشی و تغذیه ورزشی برای افراد سالم و افراد دارای اختلالات و بیماری‌های خاص. متخصص درمان بیماری کبد چرب غیرالکلی گرید ۱ تا ۳.</p>
+        <p style="color:var(--muted);">معلم ورزش.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSES -->
+  <section class="section" id="classes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">COURSES</span>
+        <h2 class="section-title">کلاس‌های تخصصی</h2>
+        <p style="color:var(--muted);margin-top:8px;font-size:0.92rem;">برنامه کلاسی ترم جاری — روی هر کلاس کلیک کنید</p>
+      </div>
+      <div class="class-grid">
+        <div class="class-card" onclick="toggleDetails(this)">
+          <h3>فیزیولوژی انسان</h3>
+          <div class="class-info">دانشگاه تهران شمال</div>
+          <div class="class-details">
+            <a href="javascript:void(0)" onclick="event.stopPropagation();alert('جزوه به زودی اضافه می‌شود');">جزوه درس</a>
+          </div>
+        </div>
+        <div class="class-card" onclick="toggleDetails(this)">
+          <h3>فیزیولوژی ورزش</h3>
+          <div class="class-info">
+            دانشگاه تهران شمال — پنجشنبه ۰۹:۱۶ تا ۱۱:۰۰ کلاس ۴۱۳<br>
+            دانشگاه پرند — یکشنبه ۱۵:۱۵ تا ۱۷:۰۰ کلاس طبقه دوم سوله
+          </div>
+          <div class="class-details">
+            <a href="https://t.me/+kC8UmAjNOkk2ODJk" target="_blank" rel="noopener" onclick="event.stopPropagation()">تلگرام تهران شمال</a>
+            <a href="https://t.me/+hBhjpkymIdM2NDc0" target="_blank" rel="noopener" onclick="event.stopPropagation()">تلگرام پرند</a>
+            <a href="https://farhadnikouseresht.github.io/FILE_705ef80a-fee0-4bd5-ab83-86c494260040.docx" download onclick="event.stopPropagation()">جزوه ۱</a>
+            <a href="https://farhadnikouseresht.github.io/FILE_dbd59792-7ec1-44f1-9a6e-1df93356ac24.docx" download onclick="event.stopPropagation()">جزوه ۲</a>
+          </div>
+        </div>
+        <div class="class-card" onclick="toggleDetails(this)">
+          <h3>رشد و یادگیری حرکتی</h3>
+          <div class="class-info">دانشگاه پرند — یکشنبه ۱۳:۳۰ تا ۱۵:۰۰ کلاس طبقه دوم سوله</div>
+          <div class="class-details">
+            <a href="https://t.me/+PfZ02NoVhisxNGZk" target="_blank" rel="noopener" onclick="event.stopPropagation()">تلگرام پرند</a>
+            <a href="https://farhadnikouseresht.github.io/PDF%20Reader_1792759150103.pdf" target="_blank" onclick="event.stopPropagation()">جزوه درس</a>
+          </div>
+        </div>
+        <div class="class-card" onclick="toggleDetails(this)">
+          <h3>ورزش‌های جسمی ذهنی</h3>
+          <div class="class-info">دانشگاه تهران شمال — پنجشنبه ۱۳:۳۰ تا ۱۶:۳۰ کلاس سوله چندمنظوره</div>
+          <div class="class-details">
+            <a href="javascript:void(0)" onclick="event.stopPropagation();alert('جزوه به زودی اضافه می‌شود');">جزوه درس</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNSHIP -->
+  <section class="section" id="internship">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">INTERNSHIP</span>
+        <h2 class="section-title">کارورزی و کارآموزی</h2>
+      </div>
+      <div class="box" style="text-align:center;max-width:620px;margin:0 auto;">
+        <p style="margin-bottom:12px;">دانشجویان می‌توانند با دریافت فرم روش کار کارورزی و کارآموزی با دکتر فرهاد نیکوسرشت، کارورزی و کارآموزی خود را انتخاب کنند.</p>
+        <p style="color:var(--muted);margin-bottom:22px;font-size:0.92rem;">این برنامه برای دانشجویان رشته‌های فیزیولوژی ورزشی، علوم ورزشی، تربیت بدنی، مربیگری و رشته‌های مرتبط طراحی شده است.</p>
+        <button type="button" class="btn btn-primary" onclick="toggleForm()">ثبت درخواست کارورزی و کارآموزی</button>
+        <div id="internForm" style="display:none;margin-top:24px;text-align:right;">
+          <form action="https://formspree.io/f/xaqgnrrr" method="POST">
+            <div class="form-group"><label>نام و نام خانوادگی</label><input type="text" name="name" required></div>
+            <div class="form-group"><label>شماره دانشجویی</label><input type="text" name="student_id" required></div>
+            <div class="form-group"><label>ایمیل</label><input type="email" name="email" required></div>
+            <div class="form-group"><label>دانشگاه و رشته</label><input type="text" name="university" required></div>
+            <div class="form-group"><label>توضیحات</label><textarea name="message" rows="4" required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-full">ارسال درخواست</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  
+  <section class="section" id="formulas">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">FORMULAS</p>
+        <h2>فرمول‌ها</h2>
+        <p>محاسبه‌گرهای علمی فیزیولوژی ورزشی — با وارد کردن مشخصات، نتیجه را دریافت کنید</p>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-card-head">
+          <div class="formula-icon"><i class="fas fa-lungs"></i></div>
+          <div>
+            <h3>حداکثر اکسیژن مصرفی</h3>
+            <div class="formula-en">VO<sub>2</sub>max · Uth–Sørensen–Overgaard–Pedersen</div>
+          </div>
+        </div>
+        <div class="formula-card-body">
+          <div class="formula-eq">VO<sub>2</sub>max = 15.3 × (HR<sub>max</sub> ÷ HR<sub>rest</sub>) &nbsp;<span style="font-size:0.85rem;color:var(--muted)">ml·kg<sup>−1</sup>·min<sup>−1</sup></span></div>
+          <p class="formula-desc">
+            این فرمول یکی از روش‌های برآورد غیرتهاجمی VO<sub>2</sub>max است که از نسبت ضربان قلب بیشینه به ضربان قلب استراحت استفاده می‌کند.
+            اگر ضربان قلب بیشینه را نمی‌دانید، می‌توانید از برآورد سنی <span dir="ltr">HR<sub>max</sub> ≈ 220 − سن</span> استفاده کنید.
+            نتیجه تقریبی است و جایگزین تست آزمایشگاهی دقیق نمی‌شود.
+          </p>
+
+          <div class="calc-box">
+            <h4><i class="fas fa-calculator" style="margin-left:6px"></i>محاسبه‌گر VO<sub>2</sub>max</h4>
+            <div class="calc-grid">
+              <div class="form-group">
+                <label for="vo2Age">سن (سال)</label>
+                <input type="number" id="vo2Age" min="10" max="90" placeholder="مثلاً ۳۵" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label for="vo2Sex">جنسیت</label>
+                <select id="vo2Sex">
+                  <option value="male">مرد</option>
+                  <option value="female">زن</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="vo2HrRest">ضربان قلب استراحت (HR<sub>rest</sub>)</label>
+                <input type="number" id="vo2HrRest" min="30" max="120" placeholder="مثلاً ۶۲" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label for="vo2HrMax">ضربان قلب بیشینه (HR<sub>max</sub>) — اختیاری</label>
+                <input type="number" id="vo2HrMax" min="100" max="220" placeholder="خالی = برآورد از سن" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label for="vo2Weight">وزن بدن (کیلوگرم) — اختیاری</label>
+                <input type="number" id="vo2Weight" min="30" max="200" step="0.1" placeholder="برای VO₂ مطلق" inputmode="decimal">
+              </div>
+            </div>
+            <p class="calc-hint">ضربان استراحت را صبح، قبل از بلند شدن از تخت، به‌مدت ۶۰ ثانیه بشمارید. اگر HR<sub>max</sub> خالی باشد از فرمول ۲۲۰ − سن استفاده می‌شود.</p>
+            <div class="calc-actions">
+              <button type="button" class="btn btn-primary" onclick="calcVO2Max()"><i class="fas fa-play"></i> محاسبه</button>
+              <button type="button" class="btn btn-ghost" onclick="resetVO2Max()">پاک کردن</button>
+            </div>
+            <div class="calc-result" id="vo2Result" aria-live="polite">
+              <div class="result-main" id="vo2Value">— <span>ml/kg/min</span></div>
+              <div class="result-class" id="vo2Class"></div>
+              <div class="result-note" id="vo2Note"></div>
+              <div class="vo2-scale" id="vo2Scale">
+                <div data-level="poor"><strong>ضعیف</strong><span id="s1"></span></div>
+                <div data-level="fair"><strong>متوسط</strong><span id="s2"></span></div>
+                <div data-level="good"><strong>خوب</strong><span id="s3"></span></div>
+                <div data-level="excellent"><strong>عالی</strong><span id="s4"></span></div>
+                <div data-level="superior"><strong>نخبه</strong><span id="s5"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="publications">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">PUBLICATIONS</span>
+        <h2 class="section-title">مقالات علمی</h2>
+      </div>
+      <div class="article-item">
+        <h3>The Effect of Resveratrol with Interval Training On Oxidative Stress Biomarkers and Liver Enzymes in Men with Non-Alcoholic Fatty Liver Disease</h3>
+        <p>مقاله منتشر شده در مجله Journal of Nutrition and Food Security</p>
+        <a class="btn btn-ghost" style="padding:8px 16px;font-size:0.86rem;" href="https://jnfh.mums.ac.ir/article_27842.html" target="_blank" rel="noopener">دانلود مقاله</a>
+      </div>
+      <div class="article-item">
+        <h3>ارتباط بین سطوح ویتامین D با درصد چربی و عملکرد ورزشی مردان ورزشکار تمرین کرده</h3>
+        <p>ارائه شده در کنگره ملی علوم ورزشی</p>
+        <a class="btn btn-ghost" style="padding:8px 16px;font-size:0.86rem;" href="https://civilica.com/doc/1151890/" target="_blank" rel="noopener">دانلود مقاله</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">SERVICES</span>
+        <h2 class="section-title">خدمات تخصصی</h2>
+        <p style="color:var(--muted);margin-top:8px;font-size:0.92rem;">برنامه‌های شخصی‌سازی‌شده بر اساس علم فیزیولوژی ورزشی</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-dumbbell"></i></div>
+          <h3>برنامه‌نویسی تمرین ورزشی</h3>
+          <p>برنامه تمرینی کاملاً شخصی‌سازی شده برای ورزشکاران، افراد عادی و بیماران خاص</p>
+          <button type="button" class="btn btn-primary" onclick="go('contact')">سفارش برنامه</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-apple-alt"></i></div>
+          <h3>برنامه‌نویسی تغذیه ورزشی</h3>
+          <p>رژیم غذایی تخصصی متناسب با هدف شما (کاهش وزن، افزایش عضله، درمان بیماری)</p>
+          <button type="button" class="btn btn-primary" onclick="go('contact')">سفارش برنامه</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">CV</span>
+        <h2 class="section-title">سوابق علمی و حرفه‌ای</h2>
+      </div>
+      <div class="box">
+        <ul class="exp-list">
+          <li><strong>استاد دانشگاه</strong> — تدریس در دانشگاه آزاد اسلامی</li>
+          <li><strong>مدرس دوره‌های مربیگری و دانش‌افزایی بین‌المللی</strong> — از سال ۱۳۹۹ تا کنون</li>
+          <li><strong>دبیر کمیته آموزش انجمن‌های ورزش‌های رزمی استان تهران</strong> — از سال ۱۴۰۳ تا ۱۴۰۴</li>
+          <li><strong>مربی ورزشی</strong> — از سال ۱۳۹۶ تا کنون</li>
+          <li><strong>معلم ورزش</strong></li>
+          <li><strong>دکتری تخصصی فیزیولوژی ورزشی</strong> — دانشگاه آزاد کردستان ۱۳۹۹–۱۴۰۵</li>
+          <li><strong>کارشناسی ارشد فیزیولوژی ورزشی</strong> — دانشگاه ملی کردستان ۱۳۹۷–۱۳۹۹</li>
+          <li><strong>کارشناسی دبیری تربیت بدنی</strong> — دانشگاه آزاد خرم‌آباد ۱۳۹۵–۱۳۹۷</li>
+          <li><strong>کاردانی تربیت بدنی</strong> — دانشگاه ملی خرم‌آباد ۱۳۹۳–۱۳۹۵</li>
+          <li><strong>هنرستان تربیت بدنی خرم‌آباد</strong> — ۱۳۹۰–۱۳۹۳</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">CONTACT</span>
+        <h2 class="section-title">ارتباط با من</h2>
+      </div>
+      <div class="social-row">
+        <a class="social-btn" href="https://www.instagram.com/farhadnikouseresht?rpxt=OXU2dTNqcjk2OWNu" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>
+        <a class="social-btn" href="https://youtube.com/@farhadnikouseresht?si=QpXFMee0zZAzuQ4y" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Youtube</a>
+      </div>
+      <div class="box" style="max-width:540px;margin:0 auto;">
+        <form action="https://formspree.io/f/xaqgnrrr" method="POST">
+          <div class="form-group"><label>نام و نام خانوادگی</label><input type="text" name="name" required placeholder="نام کامل"></div>
+          <div class="form-group"><label>ایمیل</label><input type="email" name="email" required placeholder="email@example.com"></div>
+          <div class="form-group"><label>موضوع</label><input type="text" name="subject" required placeholder="موضوع پیام"></div>
+          <div class="form-group"><label>پیام</label><textarea name="message" rows="4" required placeholder="توضیحات..."></textarea></div>
+          <button type="submit" class="btn btn-primary btn-full">ارسال پیام</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© ۲۰۲۶ دکتر فرهاد نیکوسرشت — تمامی حقوق محفوظ است.</p>
+  </footer>
+
+  <script>
+    // ناوبری ساده و قطعی
+    function go(id) {
+      var sections = document.querySelectorAll('.section');
+      for (var i = 0; i < sections.length; i++) {
+        sections[i].classList.remove('on');
+      }
+      var target = document.getElementById(id);
+      if (target) target.classList.add('on');
+
+      var items = document.querySelectorAll('.nav-item');
+      for (var j = 0; j < items.length; j++) {
+        if (items[j].getAttribute('data-go') === id) {
+          items[j].classList.add('active');
+        } else {
+          items[j].classList.remove('active');
+        }
+      }
+
+      var nav = document.getElementById('nav');
+      if (nav) nav.classList.remove('open');
+
+      window.scrollTo(0, 0);
+    }
+
+    function toggleDetails(card) {
+      var d = card.querySelector('.class-details');
+      if (!d) return;
+      var open = d.style.display === 'block';
+      var all = document.querySelectorAll('.class-details');
+      for (var i = 0; i < all.length; i++) all[i].style.display = 'none';
+      d.style.display = open ? 'none' : 'block';
+    }
+
+    function toggleForm() {
+      var f = document.getElementById('internForm');
+      f.style.display = f.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // منو
+    document.getElementById('menuBtn').onclick = function (e) {
+      e.stopPropagation();
+      document.getElementById('nav').classList.toggle('open');
+    };
+
+    // کلیک روی آیتم‌های منو
+    var navItems = document.querySelectorAll('.nav-item');
+    for (var i = 0; i < navItems.length; i++) {
+      navItems[i].onclick = function () {
+        var id = this.getAttribute('data-go');
+        if (id) go(id);
+      };
+    }
+
+    // بستن منو با کلیک بیرون
+    document.addEventListener('click', function (e) {
+      var nav = document.getElementById('nav');
+      var btn = document.getElementById('menuBtn');
+      if (!nav.classList.contains('open')) return;
+      if (nav.contains(e.target) || btn.contains(e.target)) return;
+      nav.classList.remove('open');
+    });
+
+    // نوار تبلیغات — تکرار بی‌نهایت
+    (function () {
+      var items = [
+        '<span class="ticker-item"><i class="fas fa-chalkboard-teacher"></i> <strong>فیزیولوژی انسان</strong> — دانشگاه تهران شمال</span><span class="ticker-sep">◆</span>',
+        '<span class="ticker-item"><i class="fas fa-heartbeat"></i> <strong>فیزیولوژی ورزش</strong> — تهران شمال پنجشنبه ۰۹:۱۶–۱۱:۰۰ کلاس ۴۱۳</span><span class="ticker-sep">◆</span>',
+        '<span class="ticker-item"><i class="fas fa-heartbeat"></i> <strong>فیزیولوژی ورزش</strong> — پرند یکشنبه ۱۵:۱۵–۱۷:۰۰ طبقه دوم سوله</span><span class="ticker-sep">◆</span>',
+        '<span class="ticker-item"><i class="fas fa-child"></i> <strong>رشد و یادگیری حرکتی</strong> — پرند یکشنبه ۱۳:۳۰–۱۵:۰۰ طبقه دوم سوله</span><span class="ticker-sep">◆</span>',
+        '<span class="ticker-item"><i class="fas fa-brain"></i> <strong>ورزش‌های جسمی ذهنی</strong> — تهران شمال پنجشنبه ۱۳:۳۰–۱۶:۳۰ سوله چندمنظوره</span><span class="ticker-sep">◆</span>'
+      ];
+      var html = '';
+      for (var r = 0; r < 6; r++) html += items.join('');
+      document.getElementById('tickerTrack').innerHTML = html;
+    })();
+  
+
+    function calcVO2Max() {
+      var age = parseFloat(document.getElementById('vo2Age').value);
+      var sex = document.getElementById('vo2Sex').value;
+      var hrRest = parseFloat(document.getElementById('vo2HrRest').value);
+      var hrMaxIn = document.getElementById('vo2HrMax').value;
+      var weightIn = document.getElementById('vo2Weight').value;
+
+      if (!age || age < 10 || age > 90) {
+        alert('سن را بین ۱۰ تا ۹۰ وارد کنید.');
+        return;
+      }
+      if (!hrRest || hrRest < 30 || hrRest > 120) {
+        alert('ضربان قلب استراحت را به‌درستی وارد کنید (حدود ۳۰ تا ۱۲۰).');
+        return;
+      }
+
+      var hrMax = hrMaxIn ? parseFloat(hrMaxIn) : (220 - age);
+      if (hrMax <= hrRest) {
+        alert('ضربان بیشینه باید از ضربان استراحت بیشتر باشد.');
+        return;
+      }
+
+      // Uth et al. formula
+      var vo2 = 15.3 * (hrMax / hrRest);
+      vo2 = Math.round(vo2 * 10) / 10;
+
+      var absText = '';
+      if (weightIn) {
+        var w = parseFloat(weightIn);
+        if (w >= 30 && w <= 200) {
+          var absL = (vo2 * w) / 1000;
+          absText = ' · VO₂ مطلق ≈ ' + absL.toFixed(2) + ' L/min';
+        }
+      }
+
+      var cls = classifyVO2(vo2, age, sex);
+      document.getElementById('vo2Value').innerHTML = vo2 + ' <span>ml/kg/min</span>';
+      document.getElementById('vo2Class').textContent = 'طبقه‌بندی تقریبی: ' + cls.label;
+      document.getElementById('vo2Note').textContent =
+        'HR max استفاده‌شده: ' + Math.round(hrMax) + ' bpm · HR rest: ' + Math.round(hrRest) + ' bpm' + absText +
+        ' — این برآورد آموزشی است و جایگزین تست آزمایشگاهی (گاز آنالایزر) نیست.';
+
+      // scale highlight
+      var scale = document.getElementById('vo2Scale');
+      var levels = scale.querySelectorAll('div');
+      for (var i = 0; i < levels.length; i++) {
+        levels[i].classList.remove('active-scale');
+        if (levels[i].getAttribute('data-level') === cls.level) {
+          levels[i].classList.add('active-scale');
+        }
+      }
+      // rough thresholds text by sex/age band (simplified ACSM-inspired)
+      var t = vo2Thresholds(age, sex);
+      document.getElementById('s1').textContent = '<' + t[0];
+      document.getElementById('s2').textContent = t[0] + '–' + (t[1]-1);
+      document.getElementById('s3').textContent = t[1] + '–' + (t[2]-1);
+      document.getElementById('s4').textContent = t[2] + '–' + (t[3]-1);
+      document.getElementById('s5').textContent = '≥' + t[3];
+
+      document.getElementById('vo2Result').classList.add('show');
+    }
+
+    function vo2Thresholds(age, sex) {
+      // Simplified age/sex bands (ml/kg/min) — educational, not clinical norms
+      var male = true;
+      if (sex === 'female') male = false;
+      if (age < 30) return male ? [35, 42, 50, 58] : [30, 37, 45, 52];
+      if (age < 40) return male ? [33, 40, 47, 55] : [28, 34, 42, 49];
+      if (age < 50) return male ? [30, 37, 44, 52] : [25, 32, 39, 46];
+      if (age < 60) return male ? [27, 34, 41, 48] : [22, 29, 36, 43];
+      return male ? [24, 31, 38, 45] : [20, 26, 33, 40];
+    }
+
+    function classifyVO2(vo2, age, sex) {
+      var t = vo2Thresholds(age, sex);
+      if (vo2 < t[0]) return { level: 'poor', label: 'ضعیف' };
+      if (vo2 < t[1]) return { level: 'fair', label: 'متوسط' };
+      if (vo2 < t[2]) return { level: 'good', label: 'خوب' };
+      if (vo2 < t[3]) return { level: 'excellent', label: 'عالی' };
+      return { level: 'superior', label: 'نخبه / بسیار بالا' };
+    }
+
+    function resetVO2Max() {
+      document.getElementById('vo2Age').value = '';
+      document.getElementById('vo2HrRest').value = '';
+      document.getElementById('vo2HrMax').value = '';
+      document.getElementById('vo2Weight').value = '';
+      document.getElementById('vo2Sex').value = 'male';
+      document.getElementById('vo2Result').classList.remove('show');
+    }
+
+</script>
+</body>
+</html>
